@@ -1,8 +1,14 @@
 {
+  "version": 2,
   "functions": {
     "api/index.py": {
       "maxDuration": 60
     }
   },
-  "buildCommand": "pip install -r requirements-vercel.txt && pip install --no-deps app-store-scraper==0.3.5"
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index.py"
+    }
+  ]
 }
