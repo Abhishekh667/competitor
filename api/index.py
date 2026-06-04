@@ -11,8 +11,7 @@ import zipfile
 from pathlib import Path
 
 from fastapi import FastAPI, Form
-from fastapi.responses import HTMLResponse, FileResponse, StreamingResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import HTMLResponse, FileResponse
 
 import competitor_research as cr
 
@@ -22,20 +21,13 @@ cr.time.sleep = lambda s: _original_sleep(s * 0.25)
 
 app = FastAPI(title="Competitor Research")
 
-# ── Environment detection ─────────────────────────────────────────────
-# Vercel serverless: /tmp is the only writable directory;
-# static mounts don't serve runtime-created files.
+# ── Output directory ──────────────────────────────────────────────────
+# On Vercel, only /tmp is writable; locally we use ./output for persistence.
 IS_VERCEL = os.environ.get("VERCEL") == "1" or os.environ.get("VERCEL_ENV") is not None
-
-if IS_VERCEL:
-    OUTPUT_BASE = Path("/tmp/output")
-else:
-    OUTPUT_BASE = Path("./output").resolve()
-
+OUTPUT_BASE = Path("/tmp/output") if IS_VERCEL else Path("./output").resolve()
 OUTPUT_BASE.mkdir(parents=True, exist_ok=True)
 
-# Use a dynamic route instead of a static mount so files written at
-# runtime are servable on both local and Vercel.
+# Dynamic route to serve output files (fallback; main page uses data URIs).
 @app.get("/output/{rest_of_path:path}")
 async def serve_output_file(rest_of_path: str):
     """Serve any file inside the output directory."""
@@ -239,11 +231,6 @@ HTML_PAGE = """\
 """
 
 
-def _serve_url(research_name: str, *parts: str) -> str:
-    """URL path to a file inside the output directory."""
-    return "/output/" + "/".join(parts)
-
-
 def _img_data_uri(path: str) -> str:
     """Read image file and return a base64 data URI."""
     p = Path(path)
@@ -257,16 +244,19 @@ def _img_data_uri(path: str) -> str:
     return f"data:{mime};base64,{b64}"
 
 
-def _render_results(seed, top_10, icon_results, screenshot_results, report_data, research_name, output_dir_abs, elapsed):
-    embed = IS_VERCEL  # embed images as data URIs on Vercel (no persistent storage)
+def _render_results(seed, top_10, icon_results, screenshot_results, report_data,
+                    research_name, output_dir_abs, elapsed,
+                    zip_base64="", report_json_str="", report_md_str=""):
+    # Always embed assets as data URIs so the page is self-contained
+    # and works on any platform (local, Vercel, etc.) without relying
+    # on subsequent file-server requests.
     parts = []
 
     # ── Success banner ────────────────────────────────────────────────
     parts.append(f'<div class="hero" style="padding:2rem 2.5rem">')
     parts.append(f'<div style="font-size:2rem;margin-bottom:.5rem">✅</div>')
     parts.append(f"<h1>Research Complete</h1>")
-    parts.append(f"<p>Finished in <strong>{elapsed:.1f}s</strong> &middot; "
-                 f"Results saved to <span class='path' style='background:rgba(255,255,255,.15)'>{output_dir_abs}</span></p>")
+    parts.append(f"<p>Finished in <strong>{elapsed:.1f}s</strong></p>")
     parts.append(f"</div>")
 
     # ── Your App ─────────────────────────────────────────────────────
@@ -280,11 +270,11 @@ def _render_results(seed, top_10, icon_results, screenshot_results, report_data,
     parts.append("</div>")
 
     # ── Download All button ──────────────────────────────────────────
-    zip_url = _serve_url(research_name, f"{research_name}.zip")
+    zip_href = f"data:application/zip;base64,{zip_base64}" if zip_base64 else ""
     parts.append(f'<div class="card download-bar">')
     parts.append(f'<div><strong style="font-size:1.05rem">⬇ Download All</strong><br>'
                  f'<span style="color:#64748b;font-size:.85rem">report.json, report.md, all icons &amp; screenshots</span></div>')
-    parts.append(f'<a class="btn btn-green" href="{zip_url}">Download ZIP</a>')
+    parts.append(f'<a class="btn btn-green" href="{zip_href}" download="{research_name}.zip">Download ZIP</a>')
     parts.append("</div>")
 
     # ── Top 10 table ─────────────────────────────────────────────────
@@ -317,21 +307,12 @@ def _render_results(seed, top_10, icon_results, screenshot_results, report_data,
     parts.append('<div class="icon-grid">')
     for icn in icon_results:
         if icn.get("path"):
-            p = Path(icn["path"])
-            ext = p.suffix if p.exists() else ".png"
-            fname = f"icon{ext}"
-            safe = cr._safe_filename(icn["title"])
-            if embed:
-                src = _img_data_uri(icn["path"])
-                href = src
-            else:
-                src = _serve_url(research_name, safe, fname)
-                href = src
+            src = _img_data_uri(icn["path"])
             if not src:
                 continue
             parts.append(
                 f"<figure>"
-                f"<a href='{href}' download><img src='{src}' alt='{icn['title']}' loading='lazy'></a>"
+                f"<a href='{src}' download><img src='{src}' alt='{icn['title']}' loading='lazy'></a>"
                 f"<figcaption>{icn['title']}</figcaption>"
                 f"</figure>"
             )
@@ -348,31 +329,27 @@ def _render_results(seed, top_10, icon_results, screenshot_results, report_data,
             parts.append(f"<details><summary>{app_name} ({len(paths)} screenshots)</summary>")
             parts.append('<div class="imgs">')
             for p in paths:
-                pp = Path(p)
-                fname = pp.name
-                safe = cr._safe_filename(app_name)
-                if embed:
-                    src = _img_data_uri(p)
-                    href = src
-                else:
-                    src = _serve_url(research_name, safe, fname)
-                    href = src
+                src = _img_data_uri(p)
                 if not src:
                     continue
-                parts.append(f"<a href='{href}' download><img src='{src}' "
+                parts.append(f"<a href='{src}' download><img src='{src}' "
                              f"alt='{app_name} screenshot' loading='lazy'></a>")
             parts.append("</div></details>")
     else:
         parts.append("<p style='color:#64748b'>No screenshots downloaded.</p>")
     parts.append("</div>")
 
-    # ── Report files ─────────────────────────────────────────────────
+    # ── Report files (embedded as data URIs) ─────────────────────────
     parts.append('<div class="card">')
     parts.append("<h2>Reports</h2>")
     parts.append(f'<div class="report-links">')
-    parts.append(f'<a class="btn btn-outline btn-sm" href="{_serve_url(research_name, "report.json")}" download>📄 report.json</a>')
-    parts.append(f'<a class="btn btn-outline btn-sm" href="{_serve_url(research_name, "report.md")}" download>📄 report.md</a>')
-    parts.append(f'<a class="btn btn-green btn-sm" href="{zip_url}">⬇ Download All as ZIP</a>')
+    if report_json_str:
+        json_b64 = base64.b64encode(report_json_str.encode()).decode()
+        parts.append(f'<a class="btn btn-outline btn-sm" href="data:application/json;base64,{json_b64}" download="report.json">📄 report.json</a>')
+    if report_md_str:
+        md_b64 = base64.b64encode(report_md_str.encode()).decode()
+        parts.append(f'<a class="btn btn-outline btn-sm" href="data:text/markdown;base64,{md_b64}" download="report.md">📄 report.md</a>')
+    parts.append(f'<a class="btn btn-green btn-sm" href="{zip_href}" download="{research_name}.zip">⬇ Download All as ZIP</a>')
     parts.append("</div></div>")
 
     # ── New Search ──────────────────────────────────────────────────
@@ -523,14 +500,21 @@ async def run_research(
                 if file_path.is_file() and file_path.name != zip_path.name:
                     arcname = str(file_path.relative_to(output_dir))
                     zf.write(file_path, arcname)
-        zip_path.write_bytes(buf.getvalue())
+        zip_bytes = buf.getvalue()
+        zip_path.write_bytes(zip_bytes)
+        zip_base64 = base64.b64encode(zip_bytes).decode()
 
-        report_data = json.loads((output_dir / "report.json").read_text())
+        report_json_str = (output_dir / "report.json").read_text()
+        report_data = json.loads(report_json_str)
+        report_md_str = (output_dir / "report.md").read_text()
 
         elapsed = time.time() - start
         return _render_results(
             seed, top_10, icon_results, screenshot_results,
             report_data, research_name, str(output_dir), elapsed,
+            zip_base64=zip_base64,
+            report_json_str=report_json_str,
+            report_md_str=report_md_str,
         )
 
     except Exception as e:
