@@ -22,7 +22,8 @@ cr.time.sleep = lambda s: _original_sleep(s * 0.25)
 app = FastAPI(title="Competitor Research")
 
 # ── Persistent output directory ───────────────────────────────────────
-OUTPUT_BASE = Path("./output").resolve()
+OUTPUT_BASE = Path("/tmp/output").resolve()
+OUTPUT_BASE.mkdir(parents=True, exist_ok=True)
 OUTPUT_BASE.mkdir(parents=True, exist_ok=True)
 app.mount("/output", StaticFiles(directory=str(OUTPUT_BASE)), name="output")
 
