@@ -1,0 +1,519 @@
+{
+  "generated_at": "2026-06-04T11:12:26.136169+00:00",
+  "your_app": {
+    "store": "play",
+    "app_id": "lt.noframe.fieldsareameasure",
+    "title": "GPS Fields Area Measure",
+    "developer": "Farmis",
+    "category": "Tools",
+    "description": "Easy to use, useful app for an area, distance and perimeter management.\r\nThis tool is helping for million people to measure their fields, mark their needed points and sharing their measured maps with their colleagues.\r\n\r\nDon't waste your time searching for the best free app to measure area, distance and perimeter - choose our app and simplify the measuring process!\r\n\r\nUNIQUE FEATURES:\r\n\r\n\u279c Fast area/distance marking \r\n\r\n\u279c Smart Marker Mode for very accurate pin placement\r\n\r\n\u279c Name, save, group and edit measurements\r\n\r\n\u279c \u201cUndo\u201d button for all actions \r\n\r\n\u279c GPS tracking/Auto measure for walking/driving around specific boundaries\r\n\r\nIt also includes a feature to send an auto-generated link to your friends or partners of pinned/selected area, direction or route \u2013 displays the area you want to share.\r\n\r\nA feature to add the point of interest or POI on the field helps to avoid stones, mark fences or boundaries of paddocks, graze territories for dairy cows, cattle, beef and other livestock.\r\n\r\nIn need for more advanced versions?:\r\n\r\n\u2756 PRO version\r\n\r\nhttps://goo.gl/Gh5Jp6\r\n\r\n\u2756 Ad-free version\r\n\r\nhttps://goo.gl/S0u7f1\r\n\r\nTry out our other apps for farmers:\r\n\r\n\u2756 Field Navigator\r\n\r\nhttps://goo.gl/hZBnJI\r\n\r\n\u2756 AgroBASE\r\n\r\nhttps://goo.gl/1v0bFt\r\n\r\n\u2756 Soil Sampler\r\n\r\nhttps://goo.gl/6vHwrF\r\n\r\n\u2756 Commodity Spy\r\n\r\nhttps://goo.gl/1f72jm\r\n\r\n\u2756 Calcagro\r\n\r\nhttps://goo.gl/a1jKeM\r\n\r\n\r\nDisclaimer: Subscription is not included in ad-free or PRO versions, it is an additional feature obtained by an in-app",
+    "icon_url": "https://play-lh.googleusercontent.com/ZzH-H8BDUAWNTyOd1aF4FvOAskmor1lKtYj_c4WMJoBUTbnhaF4MH4AOUZWXkltAVw",
+    "screenshots": [
+      "https://play-lh.googleusercontent.com/TMy2Kh32QXHGBpa_zOdB6hRWox5-f8VzyQUD4yxsfwFBml0pFkdlWofAzvypBVgi7nVo",
+      "https://play-lh.googleusercontent.com/XInIAko-bOyG4s45n9lzjwflcb9PGv5cqq46FEHaX2OzS1EOgO_ZQIuCBwIpRG-zud0",
+      "https://play-lh.googleusercontent.com/0-pfXo9_-FzgOS4mCA8Q2XB0taLMCfWZiRHKj25X5xCqkdPSg2l9PuWE1AYiR_4tfg",
+      "https://play-lh.googleusercontent.com/VCCo3cmHmPTrZdhMahaIH7M_MnPLMDcRd_txWXMb0FdYfu0gWCUi8_J_5eUNSzmkyxc",
+      "https://play-lh.googleusercontent.com/LXVW54A67Har5DKJXa_-SUKiRtc-8LvFBbjRLxSXIt40ZGI1_6sy0mmQCQi9yAvR4bc",
+      "https://play-lh.googleusercontent.com/GsWCsFo-EvSIogzyCqj2HkjuH2Lj0MY7TrsRURYudWKlD7xYTh5_mdiVwxLSuOTltmn0",
+      "https://play-lh.googleusercontent.com/pmA5ooKghphu-fybI-sJ2NIkqG9O6D7pzdT7UJHEk_Ekisg6UQouRjg1pnt1WeKN4cPE",
+      "https://play-lh.googleusercontent.com/LXLXh5WKq10_0_CTVIyQtGRd4rpOyFQUTIcU-0sV89X1lyYFWP4yzNxaqjykat4NYkQ"
+    ],
+    "rating": 4.696124,
+    "rating_count": 196568,
+    "installs_text": "10,000,000+",
+    "installs_min": 10000000,
+    "recent_reviews_30d": 20,
+    "relevancy_score": 0.0,
+    "url": "https://play.google.com/store/apps/details?id=lt.noframe.fieldsareameasure&hl=en&gl=us"
+  },
+  "search_queries_used": [
+    "fields area useful",
+    "useful area",
+    "distance perimeter",
+    "useful area distance",
+    "Tools useful",
+    "farmis",
+    "Tools"
+  ],
+  "top_10_competitors": [
+    {
+      "rank": 1,
+      "title": "GPS Fields Area Measure PRO",
+      "developer": "Farmis",
+      "store": "play",
+      "app_id": "lt.noframe.fieldsareameasure.pro",
+      "url": "https://play.google.com/store/apps/details?id=lt.noframe.fieldsareameasure.pro&hl=en&gl=us",
+      "category": "Productivity",
+      "rating": 4.39,
+      "rating_count": 2201,
+      "installs_text": "10,000+",
+      "recent_reviews_30d": 1,
+      "relevancy_score": 0.9354838709677419,
+      "momentum_score": 60.0
+    },
+    {
+      "rank": 2,
+      "title": "GPS Fields Areas Measures",
+      "developer": "Farmis",
+      "store": "play",
+      "app_id": "lt.noframe.fieldsareameasure.adfree",
+      "url": "https://play.google.com/store/apps/details?id=lt.noframe.fieldsareameasure.adfree&hl=en&gl=us",
+      "category": "Productivity",
+      "rating": 4.6923075,
+      "rating_count": 642,
+      "installs_text": "10,000+",
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.9354838709677419,
+      "momentum_score": 10.0
+    },
+    {
+      "rank": 3,
+      "title": "GPS Field Area Measure : GLand",
+      "developer": "Maps Tools Utilities Team",
+      "store": "play",
+      "app_id": "com.gis.toptoshirou.landmeasure.Glandmeasure",
+      "url": "https://play.google.com/store/apps/details?id=com.gis.toptoshirou.landmeasure.Glandmeasure&hl=en&gl=us",
+      "category": "Maps & Navigation",
+      "rating": 4.336207,
+      "rating_count": 121798,
+      "installs_text": "5,000,000+",
+      "recent_reviews_30d": 32,
+      "relevancy_score": 0.05263157894736842,
+      "momentum_score": 6600.0
+    },
+    {
+      "rank": 4,
+      "title": "GPS Field Measure - GLandGo",
+      "developer": "4Digsoft",
+      "store": "play",
+      "app_id": "glandgo.gpsarea.fieldareameasure",
+      "url": "https://play.google.com/store/apps/details?id=glandgo.gpsarea.fieldareameasure&hl=en&gl=us",
+      "category": "Tools",
+      "rating": 4.1309524,
+      "rating_count": 9376,
+      "installs_text": "1,000,000+",
+      "recent_reviews_30d": 34,
+      "relevancy_score": 0.1320754716981132,
+      "momentum_score": 2700.0
+    },
+    {
+      "rank": 5,
+      "title": "GPS Field Area Measure",
+      "developer": "Miled Apps Studio",
+      "store": "play",
+      "app_id": "gps.tape.measure.walk.compass",
+      "url": "https://play.google.com/store/apps/details?id=gps.tape.measure.walk.compass&hl=en&gl=us",
+      "category": "Productivity",
+      "rating": 3.5142858,
+      "rating_count": 2245,
+      "installs_text": "1,000,000+",
+      "recent_reviews_30d": 1,
+      "relevancy_score": 0.3333333333333333,
+      "momentum_score": 1050.0
+    },
+    {
+      "rank": 6,
+      "title": "GPS Fields Area Measure Tool",
+      "developer": "Fluent Farming",
+      "store": "play",
+      "app_id": "gps.map.location.field.area.measurement.geo.land.distance.calculator",
+      "url": "https://play.google.com/store/apps/details?id=gps.map.location.field.area.measurement.geo.land.distance.calculator&hl=en&gl=us",
+      "category": "Tools",
+      "rating": 4.36,
+      "rating_count": 6500,
+      "installs_text": "1,000,000+",
+      "recent_reviews_30d": 5,
+      "relevancy_score": 0.1111111111111111,
+      "momentum_score": 1250.0
+    },
+    {
+      "rank": 7,
+      "title": "GPS Fields Area Measure App",
+      "developer": "TenWhite Studio",
+      "store": "play",
+      "app_id": "com.area.field.land.measure.measureapp",
+      "url": "https://play.google.com/store/apps/details?id=com.area.field.land.measure.measureapp&hl=en&gl=us",
+      "category": "Maps & Navigation",
+      "rating": 3.6923077,
+      "rating_count": 1761,
+      "installs_text": "1,000,000+",
+      "recent_reviews_30d": 4,
+      "relevancy_score": 0.15384615384615385,
+      "momentum_score": 1200.0
+    },
+    {
+      "rank": 8,
+      "title": "GPS Fields Area: Measure Map",
+      "developer": "TD CONSTRUCTION INVESTMENT AND TRADING SERVICES",
+      "store": "play",
+      "app_id": "com.sb.gpszoom.mapmeasure",
+      "url": "https://play.google.com/store/apps/details?id=com.sb.gpszoom.mapmeasure&hl=en&gl=us",
+      "category": "Tools",
+      "rating": 0,
+      "rating_count": 0,
+      "installs_text": "10,000+",
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.15384615384615385,
+      "momentum_score": 10.0
+    },
+    {
+      "rank": 9,
+      "title": "GPS Field Area Measure",
+      "developer": "JSK Sol",
+      "store": "play",
+      "app_id": "com.jsk.gpsareameasure",
+      "url": "https://play.google.com/store/apps/details?id=com.jsk.gpsareameasure&hl=en&gl=us",
+      "category": "Productivity",
+      "rating": 3.4927535,
+      "rating_count": 3249,
+      "installs_text": "1,000,000+",
+      "recent_reviews_30d": 6,
+      "relevancy_score": 0.07142857142857142,
+      "momentum_score": 1300.0
+    },
+    {
+      "rank": 10,
+      "title": "GPS Fields Area Measure App",
+      "developer": "Oppe Tap Apps",
+      "store": "play",
+      "app_id": "com.area.measure.distance.field.areameasurement",
+      "url": "https://play.google.com/store/apps/details?id=com.area.measure.distance.field.areameasurement&hl=en&gl=us",
+      "category": "Maps & Navigation",
+      "rating": null,
+      "rating_count": null,
+      "installs_text": "10,000+",
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.2,
+      "momentum_score": 10.0
+    }
+  ],
+  "downloaded_icons": [
+    {
+      "app": "GPS Fields Area Measure PRO",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_PRO/icon.png"
+    },
+    {
+      "app": "GPS Fields Areas Measures",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Areas_Measures/icon.png"
+    },
+    {
+      "app": "GPS Field Area Measure : GLand",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure_GLand/icon.png"
+    },
+    {
+      "app": "GPS Field Measure - GLandGo",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Measure_-_GLandGo/icon.png"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/icon.png"
+    },
+    {
+      "app": "GPS Fields Area Measure Tool",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_Tool/icon.png"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/icon.png"
+    },
+    {
+      "app": "GPS Fields Area: Measure Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_Map/icon.png"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/icon.jpg"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/icon.png"
+    }
+  ],
+  "downloaded_screenshots": [
+    {
+      "app": "GPS Fields Area Measure PRO",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_PRO/screenshot_01.png"
+    },
+    {
+      "app": "GPS Fields Area Measure PRO",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_PRO/screenshot_02.jpg"
+    },
+    {
+      "app": "GPS Fields Area Measure PRO",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_PRO/screenshot_03.jpg"
+    },
+    {
+      "app": "GPS Fields Area Measure PRO",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_PRO/screenshot_04.jpg"
+    },
+    {
+      "app": "GPS Fields Area Measure PRO",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_PRO/screenshot_05.jpg"
+    },
+    {
+      "app": "GPS Fields Area Measure PRO",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_PRO/screenshot_06.jpg"
+    },
+    {
+      "app": "GPS Fields Area Measure PRO",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_PRO/screenshot_07.jpg"
+    },
+    {
+      "app": "GPS Fields Area Measure PRO",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_PRO/screenshot_08.jpg"
+    },
+    {
+      "app": "GPS Fields Areas Measures",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Areas_Measures/screenshot_01.png"
+    },
+    {
+      "app": "GPS Fields Areas Measures",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Areas_Measures/screenshot_02.jpg"
+    },
+    {
+      "app": "GPS Fields Areas Measures",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Areas_Measures/screenshot_03.jpg"
+    },
+    {
+      "app": "GPS Field Area Measure : GLand",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure_GLand/screenshot_01.png"
+    },
+    {
+      "app": "GPS Field Area Measure : GLand",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure_GLand/screenshot_02.png"
+    },
+    {
+      "app": "GPS Field Area Measure : GLand",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure_GLand/screenshot_03.png"
+    },
+    {
+      "app": "GPS Field Area Measure : GLand",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure_GLand/screenshot_04.png"
+    },
+    {
+      "app": "GPS Field Area Measure : GLand",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure_GLand/screenshot_05.png"
+    },
+    {
+      "app": "GPS Field Area Measure : GLand",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure_GLand/screenshot_06.png"
+    },
+    {
+      "app": "GPS Field Area Measure : GLand",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure_GLand/screenshot_07.png"
+    },
+    {
+      "app": "GPS Field Area Measure : GLand",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure_GLand/screenshot_08.png"
+    },
+    {
+      "app": "GPS Field Measure - GLandGo",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Measure_-_GLandGo/screenshot_01.png"
+    },
+    {
+      "app": "GPS Field Measure - GLandGo",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Measure_-_GLandGo/screenshot_02.png"
+    },
+    {
+      "app": "GPS Field Measure - GLandGo",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Measure_-_GLandGo/screenshot_03.png"
+    },
+    {
+      "app": "GPS Field Measure - GLandGo",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Measure_-_GLandGo/screenshot_04.png"
+    },
+    {
+      "app": "GPS Field Measure - GLandGo",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Measure_-_GLandGo/screenshot_05.png"
+    },
+    {
+      "app": "GPS Field Measure - GLandGo",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Measure_-_GLandGo/screenshot_06.png"
+    },
+    {
+      "app": "GPS Field Measure - GLandGo",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Measure_-_GLandGo/screenshot_07.png"
+    },
+    {
+      "app": "GPS Field Measure - GLandGo",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Measure_-_GLandGo/screenshot_08.png"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/screenshot_01.png"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/screenshot_02.png"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/screenshot_03.png"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/screenshot_04.png"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/screenshot_05.png"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/screenshot_06.png"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/screenshot_07.png"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/screenshot_08.png"
+    },
+    {
+      "app": "GPS Fields Area Measure Tool",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_Tool/screenshot_01.png"
+    },
+    {
+      "app": "GPS Fields Area Measure Tool",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_Tool/screenshot_02.png"
+    },
+    {
+      "app": "GPS Fields Area Measure Tool",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_Tool/screenshot_03.png"
+    },
+    {
+      "app": "GPS Fields Area Measure Tool",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_Tool/screenshot_04.png"
+    },
+    {
+      "app": "GPS Fields Area Measure Tool",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_Tool/screenshot_05.png"
+    },
+    {
+      "app": "GPS Fields Area Measure Tool",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_Tool/screenshot_06.png"
+    },
+    {
+      "app": "GPS Fields Area Measure Tool",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_Tool/screenshot_07.png"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/screenshot_01.png"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/screenshot_02.png"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/screenshot_03.png"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/screenshot_04.png"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/screenshot_05.png"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/screenshot_06.png"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/screenshot_07.png"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/screenshot_08.png"
+    },
+    {
+      "app": "GPS Fields Area: Measure Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_Map/screenshot_01.png"
+    },
+    {
+      "app": "GPS Fields Area: Measure Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_Map/screenshot_02.png"
+    },
+    {
+      "app": "GPS Fields Area: Measure Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_Map/screenshot_03.png"
+    },
+    {
+      "app": "GPS Fields Area: Measure Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_Map/screenshot_04.png"
+    },
+    {
+      "app": "GPS Fields Area: Measure Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_Map/screenshot_05.png"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/screenshot_01.jpg"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/screenshot_02.jpg"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/screenshot_03.jpg"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/screenshot_04.jpg"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/screenshot_05.jpg"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/screenshot_06.jpg"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/screenshot_07.jpg"
+    },
+    {
+      "app": "GPS Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Field_Area_Measure/screenshot_08.jpg"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/screenshot_01.png"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/screenshot_02.png"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/screenshot_03.png"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/screenshot_04.png"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/screenshot_05.png"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/screenshot_06.png"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/screenshot_07.png"
+    },
+    {
+      "app": "GPS Fields Area Measure App",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_2/GPS_Fields_Area_Measure_App/screenshot_08.png"
+    }
+  ],
+  "methodology": "Competitors are found by searching with multiple queries derived from the app's category, full store description, title, and developer name. Each candidate is scored by description-keyword overlap (relevancy) and recent download momentum. The final ranking combines relevancy (60%) with normalized momentum (40%) so that irrelevant apps sharing only a broad category (e.g. 'Productivity') are filtered out.\n\nPublic app stores don't publish exact monthly download counts. We approximate 'last month downloads' using a momentum score that combines the install-range floor (long-term popularity) with the number of reviews left in the last 30 days (short-term velocity). Reviews-per-day is a widely used proxy for active install velocity."
+}
