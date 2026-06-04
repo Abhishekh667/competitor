@@ -3,6 +3,7 @@ import os
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+import base64
 import io
 import json
 import time
@@ -10,7 +11,7 @@ import zipfile
 from pathlib import Path
 
 from fastapi import FastAPI, Form
-from fastapi.responses import HTMLResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 import competitor_research as cr
@@ -21,11 +22,29 @@ cr.time.sleep = lambda s: _original_sleep(s * 0.25)
 
 app = FastAPI(title="Competitor Research")
 
-# ── Persistent output directory ───────────────────────────────────────
-OUTPUT_BASE = Path("/tmp/output").resolve()
+# ── Environment detection ─────────────────────────────────────────────
+# Vercel serverless: /tmp is the only writable directory;
+# static mounts don't serve runtime-created files.
+IS_VERCEL = os.environ.get("VERCEL") == "1" or os.environ.get("VERCEL_ENV") is not None
+
+if IS_VERCEL:
+    OUTPUT_BASE = Path("/tmp/output")
+else:
+    OUTPUT_BASE = Path("./output").resolve()
+
 OUTPUT_BASE.mkdir(parents=True, exist_ok=True)
-OUTPUT_BASE.mkdir(parents=True, exist_ok=True)
-app.mount("/output", StaticFiles(directory=str(OUTPUT_BASE)), name="output")
+
+# Use a dynamic route instead of a static mount so files written at
+# runtime are servable on both local and Vercel.
+@app.get("/output/{rest_of_path:path}")
+async def serve_output_file(rest_of_path: str):
+    """Serve any file inside the output directory."""
+    path = OUTPUT_BASE / rest_of_path
+    if not path.exists() or not path.is_file():
+        from fastapi.responses import HTMLResponse as _HR
+        return _HR("Not found", status_code=404)
+    return FileResponse(path)
+
 
 HTML_PAGE = """\
 <!DOCTYPE html>
@@ -42,7 +61,6 @@ HTML_PAGE = """\
   a:hover {{ text-decoration: underline; }}
   .container {{ max-width: 1000px; margin: 0 auto; padding: 1.5rem; }}
 
-  /* ── Hero ──────────────────────────────────────────────────────────── */
   .hero {{ background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #3b3e99 100%);
            color: #fff; border-radius: 20px; padding: 3rem 2.5rem; margin-bottom: 2rem;
            position: relative; overflow: hidden; }}
@@ -53,13 +71,11 @@ HTML_PAGE = """\
   .hero h1 {{ font-size: 2rem; font-weight: 700; letter-spacing: -.02em; }}
   .hero p {{ font-size: 1.05rem; opacity: .85; max-width: 540px; }}
 
-  /* ── Card ──────────────────────────────────────────────────────────── */
   .card {{ background: #fff; border-radius: 16px; padding: 2rem;
            box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
            margin-bottom: 1.5rem; }}
   .card h2 {{ font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: #1e1b4b; }}
 
-  /* ── Form ──────────────────────────────────────────────────────────── */
   .form-group {{ margin-bottom: 1.25rem; }}
   .form-group label {{ display: block; font-weight: 600; font-size: .9rem;
                        margin-bottom: .35rem; color: #374151; }}
@@ -73,7 +89,6 @@ HTML_PAGE = """\
   .form-row {{ display: flex; gap: 1rem; flex-wrap: wrap; }}
   .form-row .form-group {{ flex: 1; min-width: 140px; }}
 
-  /* ── Buttons ───────────────────────────────────────────────────────── */
   .btn {{ display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
     padding: .8rem 1.75rem; border-radius: 10px; font-size: 1rem; font-weight: 600;
     border: none; cursor: pointer; transition: all .2s; text-decoration: none; }}
@@ -88,7 +103,6 @@ HTML_PAGE = """\
   .btn-outline:hover {{ background: #6366f1; color: #fff; }}
   .btn-sm {{ padding: .5rem 1rem; font-size: .85rem; }}
 
-  /* ── Loading overlay ───────────────────────────────────────────────── */
   .loading-overlay {{ display: none; position: fixed; inset: 0; z-index: 9999;
     background: rgba(15,15,30,.85); backdrop-filter: blur(8px);
     align-items: center; justify-content: center; flex-direction: column;
@@ -112,7 +126,6 @@ HTML_PAGE = """\
   @keyframes pulse-dot {{ 0%, 100% {{ opacity: 1; transform: scale(1); }}
     50% {{ opacity: .4; transform: scale(.8); }} }}
 
-  /* ── Meta grid ─────────────────────────────────────────────────────── */
   .meta {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: .75rem; }}
   .meta-item {{ background: #f8fafc; padding: .8rem 1rem; border-radius: 10px;
@@ -122,7 +135,6 @@ HTML_PAGE = """\
   .meta-item span {{ font-size: 1rem; font-weight: 600; color: #1e293b;
     word-break: break-word; }}
 
-  /* ── Table ─────────────────────────────────────────────────────────── */
   .table-wrap {{ overflow-x: auto; }}
   table {{ width: 100%; border-collapse: collapse; font-size: .88rem; }}
   th {{ text-align: left; padding: .75rem .5rem; font-weight: 600; color: #64748b;
@@ -137,7 +149,6 @@ HTML_PAGE = """\
   .rank-1 {{ background: #f59e0b; }} .rank-2 {{ background: #94a3b8; }}
   .rank-3 {{ background: #92400e; }}
 
-  /* ── Icons grid ────────────────────────────────────────────────────── */
   .icon-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
     gap: 1rem; }}
   .icon-grid figure {{ margin: 0; text-align: center; }}
@@ -148,7 +159,6 @@ HTML_PAGE = """\
   .icon-grid figcaption {{ font-size: .72rem; color: #64748b; margin-top: .3rem;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
 
-  /* ── Screenshots ───────────────────────────────────────────────────── */
   .imgs {{ display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-start; }}
   .imgs a {{ text-decoration: none; }}
   .imgs img {{ width: 110px; border-radius: 8px; border: 1px solid #f1f5f9;
@@ -161,21 +171,16 @@ HTML_PAGE = """\
   details summary:hover {{ background: #f1f5f9; }}
   details[open] summary {{ margin-bottom: .6rem; }}
 
-  /* ── Download bar ──────────────────────────────────────────────────── */
   .download-bar {{ display: flex; gap: .75rem; flex-wrap: wrap;
     align-items: center; justify-content: space-between; }}
-
-  /* ── Reports ───────────────────────────────────────────────────────── */
   .report-links {{ display: flex; gap: 1rem; flex-wrap: wrap; }}
   .report-links a {{ font-weight: 500; }}
 
-  /* ── Error ─────────────────────────────────────────────────────────── */
   .error {{ background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
     padding: 1.25rem; border-radius: 12px; }}
   .error h3 {{ margin-bottom: .5rem; }}
   .error pre {{ white-space: pre-wrap; font-size: .85rem; }}
 
-  /* ── Path badge ────────────────────────────────────────────────────── */
   .path {{ font-family: SFMono-Regular, Consolas, monospace; font-size: .82rem;
     background: #f1f5f9; padding: .25rem .6rem; border-radius: 6px;
     word-break: break-all; }}
@@ -234,16 +239,26 @@ HTML_PAGE = """\
 """
 
 
-def _img_url(research_name: str, app_title: str, filename: str) -> str:
-    safe = cr._safe_filename(app_title)
-    return f"/output/{research_name}/{safe}/{filename}"
+def _serve_url(research_name: str, *parts: str) -> str:
+    """URL path to a file inside the output directory."""
+    return "/output/" + "/".join(parts)
 
 
-def _download_url(research_name: str) -> str:
-    return f"/download/{research_name}"
+def _img_data_uri(path: str) -> str:
+    """Read image file and return a base64 data URI."""
+    p = Path(path)
+    if not p.exists():
+        return ""
+    ext = p.suffix.lower()
+    mime = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg",
+            "webp": "image/webp", "gif": "image/gif"}.get(ext.lstrip("."), "application/octet-stream")
+    raw = p.read_bytes()
+    b64 = base64.b64encode(raw).decode()
+    return f"data:{mime};base64,{b64}"
 
 
 def _render_results(seed, top_10, icon_results, screenshot_results, report_data, research_name, output_dir_abs, elapsed):
+    embed = IS_VERCEL  # embed images as data URIs on Vercel (no persistent storage)
     parts = []
 
     # ── Success banner ────────────────────────────────────────────────
@@ -265,11 +280,11 @@ def _render_results(seed, top_10, icon_results, screenshot_results, report_data,
     parts.append("</div>")
 
     # ── Download All button ──────────────────────────────────────────
+    zip_url = _serve_url(research_name, f"{research_name}.zip")
     parts.append(f'<div class="card download-bar">')
     parts.append(f'<div><strong style="font-size:1.05rem">⬇ Download All</strong><br>'
                  f'<span style="color:#64748b;font-size:.85rem">report.json, report.md, all icons &amp; screenshots</span></div>')
-    parts.append(f'<a class="btn btn-green" href="{_download_url(research_name)}">'
-                 f'Download ZIP</a>')
+    parts.append(f'<a class="btn btn-green" href="{zip_url}">Download ZIP</a>')
     parts.append("</div>")
 
     # ── Top 10 table ─────────────────────────────────────────────────
@@ -304,10 +319,19 @@ def _render_results(seed, top_10, icon_results, screenshot_results, report_data,
         if icn.get("path"):
             p = Path(icn["path"])
             ext = p.suffix if p.exists() else ".png"
-            img = _img_url(research_name, icn["title"], f"icon{ext}")
+            fname = f"icon{ext}"
+            safe = cr._safe_filename(icn["title"])
+            if embed:
+                src = _img_data_uri(icn["path"])
+                href = src
+            else:
+                src = _serve_url(research_name, safe, fname)
+                href = src
+            if not src:
+                continue
             parts.append(
                 f"<figure>"
-                f"<a href='{img}' download><img src='{img}' alt='{icn['title']}' loading='lazy'></a>"
+                f"<a href='{href}' download><img src='{src}' alt='{icn['title']}' loading='lazy'></a>"
                 f"<figcaption>{icn['title']}</figcaption>"
                 f"</figure>"
             )
@@ -326,8 +350,16 @@ def _render_results(seed, top_10, icon_results, screenshot_results, report_data,
             for p in paths:
                 pp = Path(p)
                 fname = pp.name
-                img = _img_url(research_name, app_name, fname)
-                parts.append(f"<a href='{img}' download><img src='{img}' "
+                safe = cr._safe_filename(app_name)
+                if embed:
+                    src = _img_data_uri(p)
+                    href = src
+                else:
+                    src = _serve_url(research_name, safe, fname)
+                    href = src
+                if not src:
+                    continue
+                parts.append(f"<a href='{href}' download><img src='{src}' "
                              f"alt='{app_name} screenshot' loading='lazy'></a>")
             parts.append("</div></details>")
     else:
@@ -338,9 +370,9 @@ def _render_results(seed, top_10, icon_results, screenshot_results, report_data,
     parts.append('<div class="card">')
     parts.append("<h2>Reports</h2>")
     parts.append(f'<div class="report-links">')
-    parts.append(f'<a class="btn btn-outline btn-sm" href="/output/{research_name}/report.json" download>📄 report.json</a>')
-    parts.append(f'<a class="btn btn-outline btn-sm" href="/output/{research_name}/report.md" download>📄 report.md</a>')
-    parts.append(f'<a class="btn btn-green btn-sm" href="{_download_url(research_name)}">⬇ Download All as ZIP</a>')
+    parts.append(f'<a class="btn btn-outline btn-sm" href="{_serve_url(research_name, "report.json")}" download>📄 report.json</a>')
+    parts.append(f'<a class="btn btn-outline btn-sm" href="{_serve_url(research_name, "report.md")}" download>📄 report.md</a>')
+    parts.append(f'<a class="btn btn-green btn-sm" href="{zip_url}">⬇ Download All as ZIP</a>')
     parts.append("</div></div>")
 
     # ── New Search ──────────────────────────────────────────────────
@@ -483,6 +515,16 @@ async def run_research(
             screenshot_results=screenshot_results,
         )
 
+        # ── Generate and save ZIP alongside the report files ──────────
+        zip_path = output_dir / f"{research_name}.zip"
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+            for file_path in output_dir.rglob("*"):
+                if file_path.is_file() and file_path.name != zip_path.name:
+                    arcname = str(file_path.relative_to(output_dir))
+                    zf.write(file_path, arcname)
+        zip_path.write_bytes(buf.getvalue())
+
         report_data = json.loads((output_dir / "report.json").read_text())
 
         elapsed = time.time() - start
@@ -495,27 +537,3 @@ async def run_research(
         return HTML_PAGE.format(
             content=f'<div class="card error"><h3>Error</h3><pre>{e}</pre></div>'
         )
-
-
-@app.get("/download/{research_name}")
-async def download_research(research_name: str):
-    """Download the entire research_N folder as a ZIP file."""
-    research_dir = OUTPUT_BASE / research_name
-    if not research_dir.exists():
-        return HTML_PAGE.format(
-            content='<div class="card error">Research folder not found.</div>'
-        )
-
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
-        for file_path in research_dir.rglob("*"):
-            if file_path.is_file():
-                arcname = str(file_path.relative_to(research_dir))
-                zf.write(file_path, arcname)
-    buf.seek(0)
-
-    return StreamingResponse(
-        iter([buf.getvalue()]),
-        media_type="application/zip",
-        headers={"Content-Disposition": f'attachment; filename="{research_name}.zip"'},
-    )
