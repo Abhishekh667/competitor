@@ -1,0 +1,313 @@
+{
+  "generated_at": "2026-06-03T12:00:14.886012+00:00",
+  "your_app": {
+    "store": "appstore",
+    "app_id": "1123033235",
+    "title": "GPS Fields Area Measure Map",
+    "developer": "Rento UAB",
+    "category": "Utilities",
+    "description": "GPS Fields Area Measure lets you accurately calculate distance, perimeter and area \u2014 even without internet.\n\nMark any point with notes, photos or custom data. Ideal for field scouting, equipment tracking, land inspection or issue logging.\n\n\nDesigned for:\n-------------\n\u2022 Farmers & agronomists (field mapping, crop scouting, fertilizer & spray planning, issue logging)\n\u2022 Land surveyors & construction (fencing, irrigation layout)\n\u2022 Real estate & property teams (map parcels and store notes, photos & site info)\n\n\nKey Features:\n-------------\n\u2022 One-tap GPS walking/driving measurement\n\u2022 Precise manual editing with point markers\n\u2022 Add notes, photos & custom objects\n\u2022 Fully offline \u2014 works anywhere\n\u2022 Save, group & edit projects\n\u2022 Export to KML, KMZ or Shapefile\n\u2022 Add custom map layers \u2014 drone imagery, raster maps or any WMS service\n\u2022 Elevation profiles & built-in compass\n\n\nWhat our users say:\n-------------------\n\u201cBest measuring app I\u2019ve ever used. Replaced my expensive handheld GPS.\u201d \u2014 John, USA\n\u201cPerfect for remote areas with no signal.\u201d \u2014 Maria, UK\n\u201cGreat for property inspections. All my notes, photos and boundaries are stored in one app \u2014 no more messy folders.\u201d \u2014 Mark, Australia\n\n4.6 stars from 11K+ reviews \u2022 Used in 150+ countries \u2022 Regular feature updates\n\nDownload free. Unlock Premium for advanced tools and cloud storage.\n\n\u2022 Privacy policy: https://privacy.farmis.com/\n\u2022 Terms of Use: https://privacy.farmis.com/",
+    "icon_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2e/da/8e/2eda8ecc-7775-1340-fb91-52ee68534033/AppIcon-0-0-1x_U007emarketing-0-0-0-8-0-0-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/24/c4/31/24c4314c-249b-64b4-c95e-e4213088ee3d/524201e9-bb3b-4a98-a772-6ee6e5f8487a_ipad_pro_3rd_generation_EN-01.png/576x768bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/bb/f6/57/bbf657e4-d418-19a1-98f9-5763632b41e7/766fceaa-6a7c-4fcd-af07-f93902793e83_ipad_pro_3rd_generation_EN-02.png/576x768bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e5/47/cf/e547cfee-966e-520f-8142-e8af4a424ce4/86b6fa1a-7af7-4c64-bb58-2d71b95c09b5_ipad_pro_3rd_generation_EN-03.png/576x768bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c5/ba/17/c5ba1730-aec4-1302-bb82-9ed5c3fd988a/d9a76ddb-f1b3-4d5c-87d3-dd385a354c4b_ipad_pro_3rd_generation_EN-04.png/576x768bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0d/5f/e3/0d5fe3c5-6fb6-54bf-240e-d69fbc919237/9b77dd1c-55e5-476b-bb5b-d29fb65ccb64_ipad_pro_3rd_generation_EN-06.png/576x768bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f0/e6/9b/f0e69b82-a2f0-8864-becc-c0fbd5a01af2/14607022-7db9-4a8e-a48b-28087c12a8a1_ipad_pro_3rd_generation_EN-07.png/576x768bb.png"
+    ],
+    "rating": 4.59443,
+    "rating_count": 11865,
+    "installs_text": null,
+    "installs_min": null,
+    "recent_reviews_30d": 0,
+    "relevancy_score": 0.0,
+    "url": "https://apps.apple.com/us/app/gps-fields-area-measure-map/id1123033235?uo=4"
+  },
+  "search_queries_used": [
+    "fields area fields",
+    "fields area",
+    "measure lets",
+    "measure fields distances",
+    "Utilities fields",
+    "rento",
+    "Utilities"
+  ],
+  "top_10_competitors": [
+    {
+      "rank": 1,
+      "title": "GPS Fields Area Measure",
+      "developer": "Bansari Sheladiya",
+      "store": "appstore",
+      "app_id": "6749328980",
+      "url": "https://apps.apple.com/us/app/gps-fields-area-measure/id6749328980?uo=4",
+      "category": "Utilities",
+      "rating": 0,
+      "rating_count": 0,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.22448979591836735,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 2,
+      "title": "Field Maps - Area Measure",
+      "developer": "TAYFUR TAY",
+      "store": "appstore",
+      "app_id": "6741709525",
+      "url": "https://apps.apple.com/us/app/field-maps-area-measure/id6741709525?uo=4",
+      "category": "Utilities",
+      "rating": 5,
+      "rating_count": 4,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.17647058823529413,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 3,
+      "title": "Geo Field Area - GPS Measure",
+      "developer": "STOMBERG s.r.o",
+      "store": "appstore",
+      "app_id": "6473114904",
+      "url": "https://apps.apple.com/us/app/geo-field-area-gps-measure/id6473114904?uo=4",
+      "category": "Utilities",
+      "rating": 4.46478,
+      "rating_count": 1377,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.15384615384615385,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 4,
+      "title": "Field Area Measure on GPS Map",
+      "developer": "Dhara Hingu",
+      "store": "appstore",
+      "app_id": "6747753481",
+      "url": "https://apps.apple.com/us/app/field-area-measure-on-gps-map/id6747753481?uo=4",
+      "category": "Utilities",
+      "rating": 4.525,
+      "rating_count": 40,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.15384615384615385,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 5,
+      "title": "GPS Field Area & Land Measure",
+      "developer": "Growup Infosoft",
+      "store": "appstore",
+      "app_id": "6670267325",
+      "url": "https://apps.apple.com/us/app/gps-field-area-land-measure/id6670267325?uo=4",
+      "category": "Utilities",
+      "rating": 0,
+      "rating_count": 0,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.15384615384615385,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 6,
+      "title": "Fields Area Measure on GIS Map",
+      "developer": "Streamwise",
+      "store": "appstore",
+      "app_id": "6759908792",
+      "url": "https://apps.apple.com/us/app/fields-area-measure-on-gis-map/id6759908792?uo=4",
+      "category": "Utilities",
+      "rating": 3.33333,
+      "rating_count": 3,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.15384615384615385,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 7,
+      "title": "GPS Distance & Area Measure",
+      "developer": "Sachinbhai Surani",
+      "store": "appstore",
+      "app_id": "6752772393",
+      "url": "https://apps.apple.com/us/app/gps-distance-area-measure/id6752772393?uo=4",
+      "category": "Utilities",
+      "rating": 0,
+      "rating_count": 0,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.15384615384615385,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 8,
+      "title": "GPS Area Measure Map",
+      "developer": "Kuldeep Ghoghari",
+      "store": "appstore",
+      "app_id": "6746396476",
+      "url": "https://apps.apple.com/us/app/gps-area-measure-map/id6746396476?uo=4",
+      "category": "Utilities",
+      "rating": 0,
+      "rating_count": 0,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.15384615384615385,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 9,
+      "title": "GPS Field Area Measurement",
+      "developer": "Stephen Kuyper",
+      "store": "appstore",
+      "app_id": "6738375837",
+      "url": "https://apps.apple.com/us/app/gps-field-area-measurement/id6738375837?uo=4",
+      "category": "Productivity",
+      "rating": 4.20512,
+      "rating_count": 39,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.2,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 10,
+      "title": "GPS Fields Area Measure on Map",
+      "developer": "SUSAMP INFOTECH",
+      "store": "appstore",
+      "app_id": "6450924223",
+      "url": "https://apps.apple.com/us/app/gps-fields-area-measure-on-map/id6450924223?uo=4",
+      "category": "Utilities",
+      "rating": 4.19231,
+      "rating_count": 26,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.1320754716981132,
+      "momentum_score": 0.0
+    }
+  ],
+  "downloaded_icons": [
+    {
+      "app": "GPS Fields Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Fields_Area_Measure/icon.jpg"
+    },
+    {
+      "app": "Field Maps - Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/Field_Maps_-_Area_Measure/icon.jpg"
+    },
+    {
+      "app": "Geo Field Area - GPS Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/Geo_Field_Area_-_GPS_Measure/icon.jpg"
+    },
+    {
+      "app": "Field Area Measure on GPS Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/Field_Area_Measure_on_GPS_Map/icon.jpg"
+    },
+    {
+      "app": "GPS Field Area & Land Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Field_Area_Land_Measure/icon.jpg"
+    },
+    {
+      "app": "Fields Area Measure on GIS Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/Fields_Area_Measure_on_GIS_Map/icon.jpg"
+    },
+    {
+      "app": "GPS Distance & Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Distance_Area_Measure/icon.jpg"
+    },
+    {
+      "app": "GPS Area Measure Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Area_Measure_Map/icon.jpg"
+    },
+    {
+      "app": "GPS Field Area Measurement",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Field_Area_Measurement/icon.jpg"
+    },
+    {
+      "app": "GPS Fields Area Measure on Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Fields_Area_Measure_on_Map/icon.jpg"
+    }
+  ],
+  "downloaded_screenshots": [
+    {
+      "app": "Geo Field Area - GPS Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/Geo_Field_Area_-_GPS_Measure/screenshot_01.png"
+    },
+    {
+      "app": "Geo Field Area - GPS Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/Geo_Field_Area_-_GPS_Measure/screenshot_02.png"
+    },
+    {
+      "app": "Geo Field Area - GPS Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/Geo_Field_Area_-_GPS_Measure/screenshot_03.png"
+    },
+    {
+      "app": "Geo Field Area - GPS Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/Geo_Field_Area_-_GPS_Measure/screenshot_04.png"
+    },
+    {
+      "app": "GPS Field Area & Land Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Field_Area_Land_Measure/screenshot_01.png"
+    },
+    {
+      "app": "GPS Field Area & Land Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Field_Area_Land_Measure/screenshot_02.png"
+    },
+    {
+      "app": "GPS Field Area & Land Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Field_Area_Land_Measure/screenshot_03.png"
+    },
+    {
+      "app": "GPS Field Area & Land Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Field_Area_Land_Measure/screenshot_04.png"
+    },
+    {
+      "app": "GPS Field Area & Land Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Field_Area_Land_Measure/screenshot_05.png"
+    },
+    {
+      "app": "GPS Field Area & Land Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Field_Area_Land_Measure/screenshot_06.png"
+    },
+    {
+      "app": "GPS Field Area & Land Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Field_Area_Land_Measure/screenshot_07.png"
+    },
+    {
+      "app": "GPS Field Area & Land Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Field_Area_Land_Measure/screenshot_08.png"
+    },
+    {
+      "app": "GPS Fields Area Measure on Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Fields_Area_Measure_on_Map/screenshot_01.png"
+    },
+    {
+      "app": "GPS Fields Area Measure on Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Fields_Area_Measure_on_Map/screenshot_02.png"
+    },
+    {
+      "app": "GPS Fields Area Measure on Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Fields_Area_Measure_on_Map/screenshot_03.png"
+    },
+    {
+      "app": "GPS Fields Area Measure on Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Fields_Area_Measure_on_Map/screenshot_04.png"
+    },
+    {
+      "app": "GPS Fields Area Measure on Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Fields_Area_Measure_on_Map/screenshot_05.png"
+    },
+    {
+      "app": "GPS Fields Area Measure on Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Fields_Area_Measure_on_Map/screenshot_06.png"
+    },
+    {
+      "app": "GPS Fields Area Measure on Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Fields_Area_Measure_on_Map/screenshot_07.png"
+    },
+    {
+      "app": "GPS Fields Area Measure on Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_7/GPS_Fields_Area_Measure_on_Map/screenshot_08.png"
+    }
+  ],
+  "methodology": "Competitors are found by searching with multiple queries derived from the app's category, full store description, title, and developer name. Each candidate is scored by description-keyword overlap (relevancy) and recent download momentum. The final ranking combines relevancy (60%) with normalized momentum (40%) so that irrelevant apps sharing only a broad category (e.g. 'Productivity') are filtered out.\n\nPublic app stores don't publish exact monthly download counts. We approximate 'last month downloads' using a momentum score that combines the install-range floor (long-term popularity) with the number of reviews left in the last 30 days (short-term velocity). Reviews-per-day is a widely used proxy for active install velocity."
+}

@@ -1,0 +1,410 @@
+{
+  "generated_at": "2026-06-03T09:04:47.336208+00:00",
+  "your_app": {
+    "store": "appstore",
+    "app_id": "1238984272",
+    "title": "FieldCalc - GPS Area Measure",
+    "developer": "Pravin Gondaliya",
+    "category": "Utilities",
+    "description": "FieldCalc: The Smartest Way to Measure Land & Distances!\n\nNeed to measure your land, field, or yard?\n\nFieldCalc is your go-to GPS-based tool for precise area and distance calculations. Perfect for farmers, surveyors, real estate agents, or homeowners, it simplifies land measurement with precision and ease.\n\n==================\n\nUltimate Features for Reliable Measurements in FieldCalc!\n\n- GPS Field Area Measure:\n\nEasily measure the area of any land or property using GPS by selecting points on the map\u2014ideal for fields, farms, plots, or construction sites with high accuracy.\n\n- Distance Tool:\n\nQuickly calculate the distance between multiple points on a map, perfect for measuring roads, walking paths, or planning routes with real-time tracking and precision.\n\n- Acreage Calculator:\n\nConvert measured land areas into acres, hectares, square meters, and other units effortlessly, making it easy to understand property sizes in your preferred format.\n\n- Map Drawing:\n\nDraw shapes or mark custom boundaries directly on satellite maps to visually outline plots, zones, or routes\u2014perfect for planning, mapping, or real estate visualization.\n\n- Perimeter Measurement:\n\nAccurately calculate the total boundary length of any selected area or land parcel, helping you estimate fencing, piping, or irrigation needs with just a few taps.\n\nAdvanced Features:\n\n- Circular Measurement:\n\nMeasure circular or curved areas by placing radius points on the map, ideal for gardens, round fields, or tanks with a clea",
+    "icon_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/17/3f/aa/173faa5d-0257-f661-2086-058531860074/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.jpeg/512x512bb.jpg",
+    "screenshots": [],
+    "rating": 4.51051,
+    "rating_count": 7318,
+    "installs_text": null,
+    "installs_min": null,
+    "recent_reviews_30d": 0,
+    "relevancy_score": 0.0,
+    "url": "https://apps.apple.com/us/app/fieldcalc-gps-area-measure/id1238984272?uo=4"
+  },
+  "search_queries_used": [
+    "fieldcalc area fieldcalc",
+    "fieldcalc smartest",
+    "measure land",
+    "know land size",
+    "Utilities fieldcalc",
+    "pravin gondaliya",
+    "Utilities"
+  ],
+  "top_10_competitors": [
+    {
+      "rank": 1,
+      "title": "Field Area Measure on GPS Map",
+      "developer": "Dhara Hingu",
+      "store": "appstore",
+      "app_id": "6747753481",
+      "url": "https://apps.apple.com/us/app/field-area-measure-on-gps-map/id6747753481?uo=4",
+      "category": "Utilities",
+      "rating": 4.525,
+      "rating_count": 40,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.2,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 2,
+      "title": "GPS Land Measurement & Survey",
+      "developer": "LogiSian Technology Solutions",
+      "store": "appstore",
+      "app_id": "591577052",
+      "url": "https://apps.apple.com/us/app/gps-land-measurement-survey/id591577052?uo=4",
+      "category": "Utilities",
+      "rating": 4.5476,
+      "rating_count": 2993,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.17647058823529413,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 3,
+      "title": "Geo Measure: Area & Distance",
+      "developer": "ObjectGraph LLC",
+      "store": "appstore",
+      "app_id": "451326903",
+      "url": "https://apps.apple.com/us/app/geo-measure-area-distance/id451326903?uo=4",
+      "category": "Navigation",
+      "rating": 5,
+      "rating_count": 1,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.22448979591836735,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 4,
+      "title": "GPS Fields Area Measure Map",
+      "developer": "Rento UAB",
+      "store": "appstore",
+      "app_id": "1123033235",
+      "url": "https://apps.apple.com/us/app/gps-fields-area-measure-map/id1123033235?uo=4",
+      "category": "Utilities",
+      "rating": 4.59443,
+      "rating_count": 11865,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.1111111111111111,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 5,
+      "title": "Area - fields area finder",
+      "developer": "Jose Maria del Pozo Alonso",
+      "store": "appstore",
+      "app_id": "1534601879",
+      "url": "https://apps.apple.com/us/app/area-fields-area-finder/id1534601879?uo=4",
+      "category": "Utilities",
+      "rating": 4,
+      "rating_count": 7,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.1111111111111111,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 6,
+      "title": "GPS Area Measure: GLandGo",
+      "developer": "4Digsoft",
+      "store": "appstore",
+      "app_id": "6745157716",
+      "url": "https://apps.apple.com/us/app/gps-area-measure-glandgo/id6745157716?uo=4",
+      "category": "Utilities",
+      "rating": 4.68889,
+      "rating_count": 90,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.1111111111111111,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 7,
+      "title": "GPS Area Calculator for Land",
+      "developer": "E-PEPPLO ENTERPRISE",
+      "store": "appstore",
+      "app_id": "6740767525",
+      "url": "https://apps.apple.com/us/app/gps-area-calculator-for-land/id6740767525?uo=4",
+      "category": "Utilities",
+      "rating": 0,
+      "rating_count": 0,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.09090909090909091,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 8,
+      "title": "Distance Tool",
+      "developer": "Applorium Ltd",
+      "store": "appstore",
+      "app_id": "478687476",
+      "url": "https://apps.apple.com/us/app/distance-tool/id478687476?uo=4",
+      "category": "Utilities",
+      "rating": 4.44116,
+      "rating_count": 2031,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.09090909090909091,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 9,
+      "title": "Field Area Measure",
+      "developer": "Yaroslav Babenko",
+      "store": "appstore",
+      "app_id": "6444370281",
+      "url": "https://apps.apple.com/us/app/field-area-measure/id6444370281?uo=4",
+      "category": "Navigation",
+      "rating": 4.2449,
+      "rating_count": 245,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.1320754716981132,
+      "momentum_score": 0.0
+    },
+    {
+      "rank": 10,
+      "title": "Geo Measure Area Calculator",
+      "developer": "BMAC Infotech",
+      "store": "appstore",
+      "app_id": "1099413961",
+      "url": "https://apps.apple.com/us/app/geo-measure-area-calculator/id1099413961?uo=4",
+      "category": "Navigation",
+      "rating": 3.38272,
+      "rating_count": 162,
+      "installs_text": null,
+      "recent_reviews_30d": 0,
+      "relevancy_score": 0.1320754716981132,
+      "momentum_score": 0.0
+    }
+  ],
+  "downloaded_icons": [
+    {
+      "app": "Field Area Measure on GPS Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Field_Area_Measure_on_GPS_Map/icon.jpg"
+    },
+    {
+      "app": "GPS Land Measurement & Survey",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Land_Measurement_Survey/icon.jpg"
+    },
+    {
+      "app": "Geo Measure: Area & Distance",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Geo_Measure_Area_Distance/icon.jpg"
+    },
+    {
+      "app": "GPS Fields Area Measure Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Fields_Area_Measure_Map/icon.jpg"
+    },
+    {
+      "app": "Area - fields area finder",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Area_-_fields_area_finder/icon.jpg"
+    },
+    {
+      "app": "GPS Area Measure: GLandGo",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Area_Measure_GLandGo/icon.jpg"
+    },
+    {
+      "app": "GPS Area Calculator for Land",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Area_Calculator_for_Land/icon.jpg"
+    },
+    {
+      "app": "Distance Tool",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Distance_Tool/icon.jpg"
+    },
+    {
+      "app": "Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Field_Area_Measure/icon.jpg"
+    },
+    {
+      "app": "Geo Measure Area Calculator",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Geo_Measure_Area_Calculator/icon.jpg"
+    }
+  ],
+  "downloaded_screenshots": [
+    {
+      "app": "GPS Land Measurement & Survey",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Land_Measurement_Survey/screenshot_01.png"
+    },
+    {
+      "app": "GPS Land Measurement & Survey",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Land_Measurement_Survey/screenshot_02.png"
+    },
+    {
+      "app": "GPS Land Measurement & Survey",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Land_Measurement_Survey/screenshot_03.png"
+    },
+    {
+      "app": "GPS Land Measurement & Survey",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Land_Measurement_Survey/screenshot_04.png"
+    },
+    {
+      "app": "GPS Land Measurement & Survey",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Land_Measurement_Survey/screenshot_05.png"
+    },
+    {
+      "app": "GPS Land Measurement & Survey",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Land_Measurement_Survey/screenshot_06.png"
+    },
+    {
+      "app": "GPS Land Measurement & Survey",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Land_Measurement_Survey/screenshot_07.png"
+    },
+    {
+      "app": "GPS Land Measurement & Survey",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Land_Measurement_Survey/screenshot_08.png"
+    },
+    {
+      "app": "GPS Fields Area Measure Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Fields_Area_Measure_Map/screenshot_01.png"
+    },
+    {
+      "app": "GPS Fields Area Measure Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Fields_Area_Measure_Map/screenshot_02.png"
+    },
+    {
+      "app": "GPS Fields Area Measure Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Fields_Area_Measure_Map/screenshot_03.png"
+    },
+    {
+      "app": "GPS Fields Area Measure Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Fields_Area_Measure_Map/screenshot_04.png"
+    },
+    {
+      "app": "GPS Fields Area Measure Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Fields_Area_Measure_Map/screenshot_05.png"
+    },
+    {
+      "app": "GPS Fields Area Measure Map",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/GPS_Fields_Area_Measure_Map/screenshot_06.png"
+    },
+    {
+      "app": "Area - fields area finder",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Area_-_fields_area_finder/screenshot_01.png"
+    },
+    {
+      "app": "Area - fields area finder",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Area_-_fields_area_finder/screenshot_02.png"
+    },
+    {
+      "app": "Area - fields area finder",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Area_-_fields_area_finder/screenshot_03.png"
+    },
+    {
+      "app": "Area - fields area finder",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Area_-_fields_area_finder/screenshot_04.png"
+    },
+    {
+      "app": "Area - fields area finder",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Area_-_fields_area_finder/screenshot_05.png"
+    },
+    {
+      "app": "Area - fields area finder",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Area_-_fields_area_finder/screenshot_06.png"
+    },
+    {
+      "app": "Area - fields area finder",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Area_-_fields_area_finder/screenshot_07.png"
+    },
+    {
+      "app": "Area - fields area finder",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Area_-_fields_area_finder/screenshot_08.png"
+    },
+    {
+      "app": "Distance Tool",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Distance_Tool/screenshot_01.jpg"
+    },
+    {
+      "app": "Distance Tool",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Distance_Tool/screenshot_02.jpg"
+    },
+    {
+      "app": "Distance Tool",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Distance_Tool/screenshot_03.jpg"
+    },
+    {
+      "app": "Distance Tool",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Distance_Tool/screenshot_04.jpg"
+    },
+    {
+      "app": "Distance Tool",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Distance_Tool/screenshot_05.jpg"
+    },
+    {
+      "app": "Distance Tool",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Distance_Tool/screenshot_06.jpg"
+    },
+    {
+      "app": "Distance Tool",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Distance_Tool/screenshot_07.jpg"
+    },
+    {
+      "app": "Distance Tool",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Distance_Tool/screenshot_08.jpg"
+    },
+    {
+      "app": "Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Field_Area_Measure/screenshot_01.png"
+    },
+    {
+      "app": "Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Field_Area_Measure/screenshot_02.png"
+    },
+    {
+      "app": "Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Field_Area_Measure/screenshot_03.png"
+    },
+    {
+      "app": "Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Field_Area_Measure/screenshot_04.png"
+    },
+    {
+      "app": "Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Field_Area_Measure/screenshot_05.png"
+    },
+    {
+      "app": "Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Field_Area_Measure/screenshot_06.png"
+    },
+    {
+      "app": "Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Field_Area_Measure/screenshot_07.png"
+    },
+    {
+      "app": "Field Area Measure",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Field_Area_Measure/screenshot_08.png"
+    },
+    {
+      "app": "Geo Measure Area Calculator",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Geo_Measure_Area_Calculator/screenshot_01.png"
+    },
+    {
+      "app": "Geo Measure Area Calculator",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Geo_Measure_Area_Calculator/screenshot_02.png"
+    },
+    {
+      "app": "Geo Measure Area Calculator",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Geo_Measure_Area_Calculator/screenshot_03.png"
+    },
+    {
+      "app": "Geo Measure Area Calculator",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Geo_Measure_Area_Calculator/screenshot_04.png"
+    },
+    {
+      "app": "Geo Measure Area Calculator",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Geo_Measure_Area_Calculator/screenshot_05.png"
+    },
+    {
+      "app": "Geo Measure Area Calculator",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Geo_Measure_Area_Calculator/screenshot_06.png"
+    },
+    {
+      "app": "Geo Measure Area Calculator",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Geo_Measure_Area_Calculator/screenshot_07.png"
+    },
+    {
+      "app": "Geo Measure Area Calculator",
+      "file": "/Users/designer/Downloads/competitor-research/output/research_6/Geo_Measure_Area_Calculator/screenshot_08.png"
+    }
+  ],
+  "methodology": "Competitors are found by searching with multiple queries derived from the app's category, full store description, title, and developer name. Each candidate is scored by description-keyword overlap (relevancy) and recent download momentum. The final ranking combines relevancy (60%) with normalized momentum (40%) so that irrelevant apps sharing only a broad category (e.g. 'Productivity') are filtered out.\n\nPublic app stores don't publish exact monthly download counts. We approximate 'last month downloads' using a momentum score that combines the install-range floor (long-term popularity) with the number of reviews left in the last 30 days (short-term velocity). Reviews-per-day is a widely used proxy for active install velocity."
+}
