@@ -74,6 +74,8 @@ class AppInfo:
     rating_count: Optional[int] = None
     installs_text: Optional[str] = None       # e.g. "1,000,000+"
     installs_min: Optional[int] = None        # parsed lower bound
+    price: Optional[float] = None             # app price (0.0 = free)
+    offers_iap: bool = False                  # in-app purchases available
     recent_reviews_30d: Optional[int] = None  # proxy for momentum
     relevancy_score: float = 0.0              # keyword overlap with seed app (0-1)
     url: str = ""
@@ -227,6 +229,8 @@ def fetch_play_app(app_id: str, country: str = "us") -> AppInfo:
         rating_count=data.get("ratings"),
         installs_text=installs_text,
         installs_min=parse_installs(installs_text),
+        price=data.get("price"),
+        offers_iap=bool(data.get("offersIAP", False)),
         url=data.get("url") or f"https://play.google.com/store/apps/details?id={app_id}",
     )
     return info
@@ -257,6 +261,8 @@ def fetch_appstore_app(app_id: str, country: str = "us") -> AppInfo:
         rating_count=d.get("userRatingCount"),
         installs_text=None,    # not exposed by Apple
         installs_min=None,
+        price=d.get("price"),
+        offers_iap=False,      # App Store API doesn't expose IAP flag simply
         url=d.get("trackViewUrl") or f"https://apps.apple.com/{country}/app/id{app_id}",
     )
 
@@ -471,6 +477,262 @@ def download_screenshots(info: AppInfo, dest_dir: Path, max_count: int = 25) -> 
     return paths
 
 
+# ---------- revenue estimation ----------
+
+# Known Play Store install range midpoints (more accurate than using the floor)
+_INSTALL_MIDPOINTS = {
+    1: 3, 5: 8, 10: 30, 50: 75, 100: 300, 500: 750,
+    1000: 3000, 5000: 7500, 10000: 30000, 50000: 75000,
+    100000: 300000, 500000: 750000,
+    1000000: 3000000, 5000000: 7500000,
+    10000000: 30000000, 50000000: 75000000,
+    100000000: 300000000, 500000000: 750000000,
+    1000000000: 3000000000,
+}
+
+# Category-specific ARPU benchmarks (monthly, in USD).
+# Sources: industry reports (data.ai, Sensor Tower 2024-25 benchmarks).
+# iap = expected monthly ARPU for IAP-driven apps in this category
+# ads = expected monthly ARPU from advertising
+# paid_mult = multiplier for paid apps (one-time price spread)
+_CATEGORY_ARPU = {
+    "Finance":              {"iap": 4.00, "ads": 0.18, "paid_mult": 2.5},
+    "Business":             {"iap": 2.50, "ads": 0.12, "paid_mult": 2.0},
+    "Productivity":         {"iap": 1.80, "ads": 0.10, "paid_mult": 1.8},
+    "Medical":              {"iap": 3.00, "ads": 0.06, "paid_mult": 2.2},
+    "Education":            {"iap": 0.90, "ads": 0.07, "paid_mult": 1.3},
+    "Music":                {"iap": 0.60, "ads": 0.05, "paid_mult": 1.0},
+    "Photo & Video":        {"iap": 0.70, "ads": 0.06, "paid_mult": 1.3},
+    "Social":               {"iap": 0.50, "ads": 0.10, "paid_mult": 1.0},
+    "Entertainment":        {"iap": 0.40, "ads": 0.07, "paid_mult": 1.0},
+    "Games":                {"iap": 1.40, "ads": 0.12, "paid_mult": 1.5},
+    "Shopping":             {"iap": 0.35, "ads": 0.06, "paid_mult": 1.0},
+    "Travel":               {"iap": 0.30, "ads": 0.05, "paid_mult": 1.0},
+    "Food & Drink":         {"iap": 0.25, "ads": 0.04, "paid_mult": 1.0},
+    "Health & Fitness":     {"iap": 1.20, "ads": 0.07, "paid_mult": 1.6},
+    "Sports":               {"iap": 0.35, "ads": 0.05, "paid_mult": 1.0},
+    "Weather":              {"iap": 0.15, "ads": 0.03, "paid_mult": 1.0},
+    "News":                 {"iap": 0.25, "ads": 0.05, "paid_mult": 1.0},
+    "Lifestyle":            {"iap": 0.30, "ads": 0.05, "paid_mult": 1.0},
+    "Books":                {"iap": 0.90, "ads": 0.04, "paid_mult": 1.0},
+    "Reference":            {"iap": 0.60, "ads": 0.04, "paid_mult": 1.0},
+    "Navigation":           {"iap": 0.50, "ads": 0.05, "paid_mult": 1.0},
+    "Maps":                 {"iap": 0.50, "ads": 0.05, "paid_mult": 1.0},
+    "Utilities":            {"iap": 0.40, "ads": 0.04, "paid_mult": 1.0},
+    "Communication":        {"iap": 0.30, "ads": 0.06, "paid_mult": 1.0},
+    "Dating":               {"iap": 2.00, "ads": 0.08, "paid_mult": 1.5},
+}
+
+# Country revenue factors (US = 1.0 baseline).
+# Reflects relative purchasing power + ad eCPM differences.
+_COUNTRY_FACTOR = {
+    "us": 1.00, "ca": 0.85, "gb": 0.90, "de": 0.88, "fr": 0.80,
+    "au": 0.85, "jp": 0.95, "kr": 0.80, "sg": 0.75, "nz": 0.80,
+    "ch": 1.05, "no": 1.00, "se": 0.90, "dk": 0.90, "nl": 0.85,
+    "it": 0.70, "es": 0.65, "mx": 0.12, "br": 0.15, "in": 0.08,
+    "id": 0.05, "ru": 0.10, "cn": 0.20, "jp": 0.95, "kr": 0.80,
+    "hk": 0.70, "tw": 0.50, "th": 0.06, "vn": 0.05, "ph": 0.05,
+    "my": 0.15, "za": 0.12, "eg": 0.05, "tr": 0.08, "pl": 0.30,
+    "cz": 0.35, "ro": 0.15, "hu": 0.25, "ua": 0.06, "il": 0.70,
+    "ae": 0.40, "sa": 0.35,
+}
+
+
+def _estimate_installs(installs_text: Optional[str], installs_min: Optional[int]) -> int:
+    """Estimate the midpoint of the install range for more accurate revenue calc.
+
+    Play Store shows ranges like '10,000,000+' meaning 10M-50M.
+    Using the midpoint (~30M) is much better than using the floor (10M).
+    """
+    if installs_min:
+        # Find the next range step to estimate midpoint
+        low = installs_min
+        # Typical Play Store range steps: 1, 5, 10, 50, 100, 500, 1000, ...
+        # e.g. 10 (10K) → next step 50 (50K) → midpoint ~30K
+        # We use the known midpoint table for well-known values
+        if low in _INSTALL_MIDPOINTS:
+            return _INSTALL_MIDPOINTS[low]
+        # Fallback: assume the next range step is 5x (typical Play Store multiplier)
+        return int(low * 3)
+    if installs_text:
+        parsed = parse_installs(installs_text)
+        if parsed:
+            if parsed in _INSTALL_MIDPOINTS:
+                return _INSTALL_MIDPOINTS[parsed]
+            return int(parsed * 3)
+    return 0
+
+
+def estimate_revenue(c: dict, country: str = "us") -> dict:
+    """Estimate competitor revenue from available store signals.
+
+    Uses midpoint install estimation, category-specific ARPU benchmarks,
+    country purchasing-power adjustment, and review-velocity signals.
+
+    Returns a dict with estimatedRevenue, estimatedRevenueFormatted,
+    revenueScore (0-100), confidence (High/Medium/Low),
+    monetizationType, and reason.
+    """
+    installs_text = c.get("installs_text") or ""
+    installs_min = c.get("installs_min")
+    rating_count = c.get("rating_count") or 0
+    recent_reviews = c.get("recent_reviews_30d") or 0
+    momentum = c.get("momentum_score") or 0
+    category = c.get("category") or ""
+    price = c.get("price")
+    offers_iap = c.get("offers_iap", False)
+
+    install_est = _estimate_installs(installs_text, installs_min)
+
+    # Base revenue score from installs (0-35)
+    install_score = 0
+    if install_est >= 50_000_000:
+        install_score = 35
+    elif install_est >= 10_000_000:
+        install_score = 30
+    elif install_est >= 5_000_000:
+        install_score = 26
+    elif install_est >= 1_000_000:
+        install_score = 22
+    elif install_est >= 500_000:
+        install_score = 18
+    elif install_est >= 100_000:
+        install_score = 13
+    elif install_est >= 50_000:
+        install_score = 9
+    elif install_est >= 10_000:
+        install_score = 5
+    elif install_est > 0:
+        install_score = 2
+
+    # Rating count score (0-15)
+    rating_score = 0
+    if rating_count >= 1_000_000:
+        rating_score = 15
+    elif rating_count >= 500_000:
+        rating_score = 13
+    elif rating_count >= 100_000:
+        rating_score = 11
+    elif rating_count >= 50_000:
+        rating_score = 9
+    elif rating_count >= 10_000:
+        rating_score = 6
+    elif rating_count >= 1_000:
+        rating_score = 3
+    elif rating_count > 0:
+        rating_score = 1
+
+    # Monetization score (0-25)
+    monetization_score = 0
+    monetization_type = "Unknown"
+    if price and price > 0:
+        monetization_score = 25
+        monetization_type = "Paid"
+    elif offers_iap:
+        monetization_score = 20
+        monetization_type = "Free + IAP"
+    else:
+        monetization_score = 8
+        monetization_type = "Free + Ads"
+
+    # Category bonus (0-10)
+    cat_benchmark = _CATEGORY_ARPU.get(category, {"iap": 0.30, "ads": 0.05, "paid_mult": 1.0})
+    cat_score = 10 if cat_benchmark["iap"] >= 1.0 else 5 if cat_benchmark["iap"] >= 0.5 else 2
+
+    # Momentum / review velocity bonus (0-15)
+    review_velocity_bonus = 0
+    if install_est > 0 and recent_reviews > 0:
+        reviews_per_million = recent_reviews / (install_est / 1_000_000)
+        if reviews_per_million > 50:
+            review_velocity_bonus = 15
+        elif reviews_per_million > 20:
+            review_velocity_bonus = 10
+        elif reviews_per_million > 5:
+            review_velocity_bonus = 6
+        else:
+            review_velocity_bonus = 2
+    elif recent_reviews > 100:
+        review_velocity_bonus = 8
+
+    momentum_capped = min(momentum / 200_000, 10)
+    momentum_score_cat = max(momentum_capped, review_velocity_bonus)
+
+    total = install_score + rating_score + monetization_score + cat_score + momentum_score_cat
+
+    # Country factor
+    country_factor = _COUNTRY_FACTOR.get(country.lower(), 0.50)
+
+    # Confidence
+    signals = 0
+    if install_est > 0:
+        signals += 1
+    if rating_count > 0:
+        signals += 1
+    if price is not None:
+        signals += 1
+    if offers_iap:
+        signals += 1
+    if recent_reviews > 0:
+        signals += 1
+
+    if signals >= 4 and install_est >= 100_000:
+        confidence = "High"
+    elif signals >= 2:
+        confidence = "Medium"
+    else:
+        confidence = "Low"
+
+    # Estimated monthly revenue in USD
+    if install_est > 0:
+        arpu = cat_benchmark["ads"]  # default: ad-supported
+        if monetization_type == "Paid" and price and price > 0:
+            arpu = (price * cat_benchmark["paid_mult"]) / 12
+        elif monetization_type == "Free + IAP":
+            arpu = cat_benchmark["iap"]
+        # Apply country factor
+        arpu *= country_factor
+        # Apply confidence discount
+        confidence_mult = 1.0 if confidence == "High" else 0.75 if confidence == "Medium" else 0.50
+        est = int(install_est * arpu * (total / 100) * confidence_mult)
+    else:
+        est = 0
+
+    # Format
+    if est >= 1_000_000:
+        formatted = f"${est / 1_000_000:.1f}M/mo"
+    elif est >= 1_000:
+        formatted = f"${est / 1_000:.0f}K/mo"
+    else:
+        formatted = f"${est}/mo"
+
+    reasons = []
+    if install_est > 0:
+        reasons.append(f"~{installs_text or f'{install_est:,}'} installs")
+    if rating_count > 5000:
+        reasons.append(f"{rating_count:,} ratings (strong engagement)")
+    elif rating_count > 0:
+        reasons.append(f"{rating_count:,} ratings")
+    if offers_iap:
+        reasons.append("in-app purchases available")
+    if price and price > 0:
+        reasons.append(f"paid app (${price})")
+    if category:
+        reasons.append(f"{category} category")
+    if recent_reviews > 500:
+        reasons.append(f"{recent_reviews} recent reviews (high velocity)")
+    reasons.append(f"[country: {country.upper()}, factor: {country_factor:.2f}]")
+    reason = ", ".join(reasons) if reasons else "Limited data available"
+
+    return {
+        "estimatedRevenue": est,
+        "estimatedRevenueFormatted": formatted,
+        "revenueScore": round(min(total, 100)),
+        "confidence": confidence,
+        "monetizationType": monetization_type,
+        "reason": reason,
+    }
+
+
 # ---------- report writing ----------
 
 def write_report(
@@ -480,6 +742,7 @@ def write_report(
     search_queries: Optional[list[str]] = None,
     icon_results: Optional[list[dict]] = None,
     screenshot_results: Optional[list[dict]] = None,
+    country: str = "us",
 ) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     icon_results = icon_results or []
@@ -501,10 +764,26 @@ def write_report(
                 "rating": c.rating,
                 "rating_count": c.rating_count,
                 "installs_text": c.installs_text,
+                "installs_min": c.installs_min,
                 "recent_reviews_30d": c.recent_reviews_30d,
                 "relevancy_score": c.relevancy_score,
                 "momentum_score": c.momentum_score(),
+                "price": c.price,
+                "offers_iap": c.offers_iap,
             }
+            for i, c in enumerate(top_10, 1)
+        ],
+        "revenue_estimates": [
+            estimate_revenue({
+                "installs_text": c.installs_text,
+                "installs_min": c.installs_min,
+                "rating_count": c.rating_count,
+                "recent_reviews_30d": c.recent_reviews_30d,
+                "momentum_score": c.momentum_score(),
+                "category": c.category,
+                "price": c.price,
+                "offers_iap": c.offers_iap,
+            }, country=country)
             for i, c in enumerate(top_10, 1)
         ],
         "downloaded_icons": [
@@ -705,6 +984,7 @@ def main():
         search_queries=queries,
         icon_results=icon_results,
         screenshot_results=screenshot_results,
+        country=country,
     )
     print(f"\nDone. Results in: {output_dir}")
     print(f"  - report.md")

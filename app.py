@@ -275,6 +275,7 @@ with st.status("Researching...", expanded=True) as status:
         search_queries=queries,
         icon_results=icon_results,
         screenshot_results=screenshot_results,
+        country=country,
     )
 
     report_md = (output_dir / "report.md").read_text()
